@@ -258,7 +258,7 @@
 .full-toggle::before{content:"";position:absolute;width:12.6px;height:12.6px;box-sizing:border-box;border:1px solid #619b95;background:linear-gradient(145deg,#1b434a,#0a1c28);border-radius:3px;box-shadow:0 0 5px #52c7b147;pointer-events:none}
 .full-toggle:hover::before,.full-toggle[aria-pressed=true]::before{border-color:#9bffe6;box-shadow:0 0 8px #55dfba60}
 .full-toggle svg{z-index:1;width:9px;height:9px}
-</style><style>.year-robot,.year-robot .year-shape,.year-robot .robot-locked{filter:none}</style></head>
+</style><style>.year-robot,.year-robot .year-shape,.year-robot .robot-locked{filter:none}</style><style>.hero-mark .fallback-m-depth{filter:none}</style></head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
 <div class="intro" id="intro" hidden>
@@ -682,7 +682,7 @@
   if (heroPlane && sourceMark) {
     const heroMark = sourceMark.cloneNode(true);
     heroMark.setAttribute('class','hero-mark');
-    heroMark.setAttribute('viewBox','48 -13 84 76');
+    heroMark.setAttribute('viewBox','42.5 -15.3 89 80.6');
     heroMark.setAttribute('aria-hidden','true');
     heroMark.querySelectorAll('.logo-letter,.logo-word,.logo-final,.random-super').forEach(node=>node.remove());
     heroMark.querySelectorAll('[id],[mask]').forEach(el=>{
@@ -704,9 +704,40 @@
     heroMark.querySelectorAll('.orbit circle').forEach(dot=>dot.setAttribute('fill','url(#hero-electron-shade)'));
     const heroCore=heroMark.querySelector('.m-reveal');
     heroCore.id='hero-m-core';
-    const depth=svgEl('g',{'class':'m-depth'});
-    for(const [x,y,opacity] of [[1.25,1.9,.54],[.74,1.13,.58],[.37,.57,.63]]){
-      depth.append(svgEl('use',{href:'#hero-m-core',transform:`translate(${x} ${y})`,opacity:String(opacity)}));
+    // The vector fallback keeps the canonical silhouette and the same mint-green material.
+    const satin=(id,stops)=>{
+      const g=svgEl('linearGradient',{id,x1:'20%',y1:'0%',x2:'87%',y2:'100%'});
+      stops.forEach(([offset,color])=>g.append(svgEl('stop',{offset,'stop-color':color})));
+      defs.append(g);return 'url(#'+id+')';
+    };
+    const mint=satin('hero-fallback-mint',[['0%','#b6eadf'],['20%','#95d1c3'],['48%','#77b4a7'],['77%','#70ad9f'],['100%','#559487']]);
+    const teal=satin('hero-fallback-teal',[['0%','#98d2c4'],['25%','#7abcab'],['56%','#5b9e91'],['78%','#488b7d'],['100%','#397a70']]);
+    const coreNode=heroCore.querySelector('#hero-intro-m-molecular');
+    const loft=coreNode.cloneNode(true);
+    loft.id='hero-fallback-depth-source';
+    loft.querySelector('defs')?.remove();
+    loft.querySelectorAll('.lobe,.core,.satellite').forEach(x=>{
+      x.setAttribute('fill','#265b54');
+      x.removeAttribute('stroke');
+    });
+    const faceWrap=coreNode.parentNode;
+    const side=svgEl('g',{id:'hero-fallback-depth-group',transform:faceWrap.getAttribute('transform')});
+    side.append(loft);defs.append(side);
+    coreNode.querySelector('.lobe-a').setAttribute('fill',mint);
+    coreNode.querySelector('.lobe-b').setAttribute('fill',teal);
+    coreNode.querySelector('.core').setAttribute('fill',teal);
+    coreNode.querySelector('.satellite').setAttribute('fill',mint);
+    const bevel=svgEl('filter',{id:'hero-fallback-satin',x:'-7%',y:'-10%',width:'114%',height:'120%','color-interpolation-filters':'sRGB'});
+    const sparkle=svgEl('feSpecularLighting',{in:'bevel-alpha',surfaceScale:'1.18',specularConstant:'.78',specularExponent:'18','lighting-color':'#cbf9e7',result:'glint'});
+    sparkle.append(svgEl('feDistantLight',{azimuth:'225',elevation:'54'}));
+    bevel.append(svgEl('feGaussianBlur',{in:'SourceAlpha',stdDeviation:'.58',result:'bevel-alpha'}),sparkle,
+      svgEl('feComposite',{in:'glint',in2:'SourceAlpha',operator:'in',result:'polish'}),
+      svgEl('feBlend',{mode:'screen',in:'polish',in2:'SourceGraphic'}));
+    defs.append(bevel);
+    heroCore.setAttribute('filter','url(#hero-fallback-satin)');
+    const depth=svgEl('g',{'class':'m-depth fallback-m-depth'});
+    for(let n=8;n>0;n--){
+      depth.append(svgEl('use',{href:'#hero-fallback-depth-group',transform:`translate(${.105*n} ${.15*n})`,opacity:n===8?'.80':'1'}));
     }
     heroCore.before(depth);
     heroPlane.append(heroMark);

@@ -309,7 +309,7 @@
  #contenido>.content-block>.section .two{gap:clamp(.48rem,2vw,1.4rem)}
  #contenido>.content-block>.section .optic{width:min(14dvh,128px)}
 }
-</style></head>
+</style><style>.mobile-access a[aria-disabled="true"]{cursor:default;opacity:.75;filter:none}.mobile-access a[aria-disabled="true"]:hover{border-color:transparent}.mobile-access a.secondary[aria-disabled="true"]:hover{border-color:var(--line);background:var(--surface)}</style></head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
 <div class="intro" id="intro" hidden>
@@ -1114,6 +1114,26 @@
       else a.removeAttribute('aria-current');
     });
   };
+
+  // Temporary mobile-only pause. Keep the same buttons and restore links on larger screens.
+  const mobileAccessGate=matchMedia('(max-width:600px), (pointer:coarse) and (orientation:landscape) and (max-height:500px) and (max-width:900px)');
+  const portalLinks=[...portal.querySelectorAll('.mobile-access a')].map(a=>[a,a.getAttribute('href')]);
+  const setMobileAccess=()=>{
+    for(const [a,link] of portalLinks) {
+      if(mobileAccessGate.matches){
+        a.removeAttribute('href');
+        a.setAttribute('role','link');
+        a.setAttribute('aria-disabled','true');
+        a.tabIndex=-1;
+      }else{
+        a.setAttribute('href',link);
+        a.removeAttribute('role');
+        a.removeAttribute('aria-disabled');
+        a.removeAttribute('tabindex');
+      }
+    }
+  };
+  mobileAccessGate.addEventListener('change',setMobileAccess);setMobileAccess();
   window.addEventListener('hashchange',route);
   route();
   if (!window.location.hash) start();

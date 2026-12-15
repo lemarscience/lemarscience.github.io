@@ -266,6 +266,49 @@
 .baked-m-ready .hero-mark .orbit path:not(.motion-trail),.baked-m-ready .hero-mark .orbit-back-lane path:not(.motion-trail){stroke-width:.20}
 .baked-m-ready:not(.molecular-gl-ready) .hero-mark .m-reveal,
 .baked-m-ready:not(.molecular-gl-ready) .hero-mark .m-depth{visibility:hidden}
+</style><style id="desktop-one-page">
+/* Desktop shares the same four screen routes as mobile, with a wider composition. */
+@media (min-width:601px) and (min-height:501px),(min-width:601px) and (pointer:fine),(min-width:901px) {
+ html,body{height:100%;overflow:clip;overscroll-behavior:none;scroll-behavior:auto;scroll-padding:0}
+ #portal,#contenido{width:100%;height:100dvh;overflow:clip}
+ #portal .masthead,#portal .footer,#inicio .actions{display:none!important}
+ #contenido>.content-block{height:100%;padding:0;border:0}
+ #contenido>.content-block>.section{display:none}
+ #contenido[data-mobile-screen="inicio"]>.content-block{display:none}
+ #contenido[data-mobile-screen]:not([data-mobile-screen="inicio"])>#inicio{display:none}
+ #contenido[data-mobile-screen="investigacion"]>.content-block>#investigacion,
+ #contenido[data-mobile-screen="software"]>.content-block>#software,
+ #contenido[data-mobile-screen="lupa"]>.content-block>#lupa,
+ #contenido[data-mobile-screen="proteccion"]>.content-block>#proteccion{display:flex}
+ #inicio.hero{
+   display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-rows:auto auto auto;
+   grid-template-areas:"brand orbit" "head orbit" "access orbit";align-content:center;align-items:center;
+   gap:clamp(.4rem,2dvh,1.15rem) clamp(.65rem,3.4vw,4rem);
+   width:min(1180px,calc(100% - 52px));height:100%;min-height:0;padding:clamp(8px,2dvh,24px) 0;
+ }
+ #inicio .hero-copy{grid-area:head;min-width:0}
+ #inicio .hero-copy>.label{line-height:1.28;margin:0 0 .45rem;font-size:clamp(.60rem,1.35vw,.79rem);letter-spacing:.08em}
+ #inicio .year-title{margin:0;max-width:220px;width:min(50%,45dvh)}
+ #inicio .mobile-brand{display:inline-flex;grid-area:brand;justify-self:start;width:max-content;max-width:100%;margin:0 0 .5rem}
+ #inicio .mobile-brand .brand-mark{width:clamp(130px,16vw,183px);max-height:14dvh}
+ #inicio .hero-art{grid-area:orbit;justify-self:center;align-self:center;margin:0;width:min(100%,76dvh,530px);height:auto;aspect-ratio:1;min-height:0;max-height:76dvh}
+ #inicio .hero-art figcaption{font-size:clamp(.55rem,.92vw,.75rem)}
+ #inicio .mobile-access{grid-area:access;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;width:min(100%,390px);align-self:start;margin-top:.4rem}
+ #inicio .mobile-access .button{padding:.45rem .48rem;min-height:clamp(36px,8dvh,48px);font-size:clamp(.76rem,1.5vw,.98rem);text-align:center}
+ .mobile-home{display:inline-flex;align-self:flex-start;align-items:center;min-height:35px;color:var(--mint);text-decoration:none;font-size:.88rem}
+ #contenido>.content-block>.section{flex-direction:column;justify-content:center;align-items:stretch;gap:clamp(.28rem,2dvh,1rem);height:100%;min-height:0;padding:10px 0;border:0;width:min(1020px,calc(100% - 52px))}
+ #contenido>.content-block>.section .section-heading{margin:0}
+ #contenido>.content-block>.section .section-heading p:not(.label){margin:.22rem 0 0}
+ #contenido>.content-block>.section h2{font-size:clamp(1.48rem,3.7vh,2.3rem);line-height:1.17;margin:.2rem 0}
+ #contenido>.content-block>.section h3{font-size:clamp(1.1rem,2.8vh,1.5rem);margin:.3rem 0;line-height:1.17}
+ #contenido>.content-block>.section p:not(.label){font-size:clamp(.76rem,2.0vh,1rem);line-height:1.36}
+ #contenido>.content-block>.section .card p,#contenido>.content-block>.section .spot-main p:not(.label),#contenido>.content-block>.section .academic p:not(.label){margin:.38rem 0}
+ #contenido>.content-block>.section .card .button{margin-top:.38rem}
+ #contenido>.content-block>.section .action-status:empty{display:none}
+ #contenido>.content-block>.section .card,#contenido>.content-block>.section .spotlight,#contenido>.content-block>.section .academic{padding:clamp(.72rem,3.2dvh,1.45rem)}
+ #contenido>.content-block>.section .two{gap:clamp(.48rem,2vw,1.4rem)}
+ #contenido>.content-block>.section .optic{width:min(14dvh,128px)}
+}
 </style></head>
 <body>
 <a class="skip" href="#contenido">Ir al contenido</a>
